@@ -2,3 +2,8 @@
 fastapi
 uvicorn[standard]
 python-dotenv
+python-docx
+pymupdf
+pandas
+transformers
+pytest
