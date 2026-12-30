@@ -1,9 +1,25 @@
 
+# Backend Framework
 fastapi
 uvicorn[standard]
+python-multipart
+httpx
+
+# Environment Configuration
 python-dotenv
+
+# Document Processing
 python-docx
-pymupdf
+PyMuPDF
 pandas
+
+# Embeddings and NLP
+sentence-transformers
 transformers
+numpy
+
+# Vector Database
+chromadb
+
+# Testing
 pytest

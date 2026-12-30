@@ -2,6 +2,11 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.routes.query import router as query_router
+from api.routes.system import router as system_router
+from api.routes.upload import router as upload_router
+from core.config import settings
+
 app = FastAPI(
     title="AI Knowledge Assistant",
     description="Internal Knowledge Assistant API",
@@ -10,23 +15,13 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[settings.frontend_origin],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
-@app.get("/")
-def home():
-    return {
-        "message": "Welcome to AI Knowledge Assistant"
-    }
-
-
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy",
-        "message": "Backend is running successfully"
-    }
+app.include_router(system_router)
+app.include_router(query_router)
+app.include_router(upload_router)
